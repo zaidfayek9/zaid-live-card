@@ -248,7 +248,8 @@
     outline-offset:3px;
     border-radius:999px;
   }
-  .stage iframe:focus{outline:2px solid var(--violet);outline-offset:-2px}
+  .stage iframe:focus,
+  .stage.has-focus iframe{outline:2px solid var(--violet);outline-offset:-2px}
 
   @media (max-width:720px){
     .stage:not(.is-inert) .jump{display:inline-flex}
@@ -429,6 +430,11 @@
     stage.classList.remove('is-inert');
     frame.focus();
   });
+
+  // Chrome keeps focus() on the frame element without matching :focus, so the
+  // ring is driven from the events instead.
+  frame.addEventListener('focus', function () { stage.classList.add('has-focus'); });
+  frame.addEventListener('blur', function () { stage.classList.remove('has-focus'); });
 })();
 </script>
 </body>
